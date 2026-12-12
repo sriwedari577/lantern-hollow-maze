@@ -1,0 +1,48 @@
+/* Lantern Hollow page chrome. One job: centre the 1280x480 canvas and
+   keep the page dark so the game's own colours carry the poster. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #07080d;
+  color: #eef1f8;
+  font-family: sans-serif;
+}
+.stage {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#game {
+  width: min(1280px, 100vw);
+  aspect-ratio: 1280 / 480;
+  height: auto;
+  display: block;
+  background: #0d0f14;
+  box-shadow: 0 0 0 1px #2a3350, 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hint {
+  /* Screen-reader only: the same controls are in the HUD legend and
+     the title panel inside the canvas. Keeping this in the flow made
+     the page 519px tall, clipping the canvas bottom row (the exit
+     cell) in a 1280x480 window; the canvas must sit at 0,0 exactly. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
